@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Timely</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div><h1>Timely</h1><p id="greeting"></p></div>
+    <button id="installBtn" class="ghost" hidden>Install app</button>
+  </header>
+  <main>
+    <nav class="tabs views">
+      <button data-view="home" class="active">Reminders</button>
+      <button data-view="planner">Planner</button>
+      <button data-view="board">Leaderboard</button>
+    </nav>
+    <div id="view-home">
+    <div id="banner" class="banner" hidden><span id="bannerText"></span><button id="notifyBtn">Turn on</button></div>
+    <section id="hero" class="hero"></section>
+    <section class="stats">
+      <div><b id="statUpcoming">0</b><span>Upcoming</span></div>
+      <div><b id="statStreak">0</b><span>Streak 🔥</span></div>
+      <div><b id="statRate">–</b><span>Show-up rate</span></div>
+    </section>
+    <nav class="tabs">
+      <button data-tab="upcoming" class="active">Upcoming</button>
+      <button data-tab="past">Past</button>
+    </nav>
+    <input id="search" type="search" placeholder="Search title or venue" aria-label="Search">
+    <ul id="list"></ul>
+    </div>
+    <div id="view-planner" hidden>
+      <div class="stats">
+        <div><b id="dayProgress">0/0</b><span>Done today</span></div>
+        <div><b id="weekPoints">0</b><span>This week</span></div>
+        <div><b id="allPoints">0</b><span>All-time points</span></div>
+      </div>
+      <p id="dayNote" class="note"></p>
+      <form id="taskForm" class="card">
+        <input name="title" required maxlength="80" placeholder="Add something to today" aria-label="Task">
+        <div class="pair">
+          <label>Time (optional)<input name="start" type="time"></label>
+          <label>Duration<select name="mins">
+            <option value="15">15 min</option><option value="30" selected>30 min</option>
+            <option value="60">1 hour</option><option value="120">2 hours</option>
+          </select></label>
+        </div>
+        <button type="submit">Add to my day</button>
+      </form>
+      <div id="suggestions"></div>
+      <button id="structureBtn" class="ghost wide">Structure my day</button>
+      <ul id="agenda"></ul>
+      <h2>Weekly points</h2>
+      <div id="weeks"></div>
+      <h2>History</h2>
+      <div id="history"></div>
+    </div>
+    <div id="view-board" hidden>
+      <h2>This week's top 100</h2>
+      <p class="note">Resets every Monday (Lagos time).</p>
+      <div id="account"></div>
+      <ul id="board"></ul>
+    </div>
+    <footer>
+      <button id="exportBtn" class="link">Back up data</button>
+      <label class="link">Restore backup<input id="importFile" type="file" accept=".json" hidden></label>
+    </footer>
+  </main>
+  <button id="addBtn" class="fab" aria-label="Add a plan">+</button>
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="formTitle">New plan</h2>
+      <label>What is it?<input name="title" required maxlength="80" placeholder="Dentist, hangout with friends"></label>
+      <label>Type
+        <select name="type">
+          <option value="📅">📅 Appointment</option>
+          <option value="🎉">🎉 Hangout</option>
+          <option value="📚">📚 Class or study</option>
+          <option value="💼">💼 Work or interview</option>
+          <option value="🎂">🎂 Birthday</option>
+        </select>
+      </label>
+      <label>Date and time<input name="when" type="datetime-local" required></label>
+      <label>Venue<input name="venue" maxlength="120" placeholder="Where?"></label>
+      <label>Extra details<textarea name="notes" maxlength="500" rows="2" placeholder="What to bring, who is coming"></textarea></label>
+      <label>Repeat
+        <select name="repeat">
+          <option value="">Does not repeat</option>
+          <option value="weekly">Every week</option>
+          <option value="monthly">Every month</option>
+        </select>
+      </label>
+      <fieldset id="stages"><legend>Remind me</legend></fieldset>
+      <div class="row">
+        <button type="button" id="cancelBtn" class="ghost">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="recap">
+    <h2 id="recapTitle"></h2>
+    <p id="recapRange" class="note"></p>
+    <div class="stats">
+      <div><b id="recapPoints">0</b><span>Points earned</span></div>
+      <div><b id="recapDays">0/7</b><span>Days completed</span></div>
+    </div>
+    <p id="recapMsg"></p>
+    <p class="note">All-time total: <b id="recapTotal">0</b> points</p>
+    <div class="row"><button id="recapClose">Let's go</button></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="planner.js"></script>
+</body>
+</html>
